@@ -98,8 +98,13 @@ do
   vim.g.mapleader = ' '
   vim.g.maplocalleader = ' '
 
+  vim.o.tabstop = 4 -- A TAB character looks like 4 spaces
+  vim.o.expandtab = true -- Pressing the TAB key will insert spaces instead of a TAB character
+  vim.o.softtabstop = 4 -- Number of spaces inserted instead of a TAB character
+  vim.o.shiftwidth = 4 -- Number of spaces inserted when indenting
+
   -- Set to true if you have a Nerd Font installed and selected in the terminal
-  vim.g.have_nerd_font = false
+  vim.g.have_nerd_font = true
 
   -- [[ Setting options ]]
   --  See `:help vim.o`
@@ -731,6 +736,15 @@ do
   -- Enable the following language servers
   --  Feel free to add/remove any LSPs that you want here. They will automatically be installed.
   --  See `:help lsp-config` for information about keys and how to configure
+  -- Lets the TypeScript server understand Vue files. Mason installs the package;
+  -- the path is built by hand because `$MASON` is not set until mason's setup runs.
+  local vue_plugin = {
+    name = '@vue/typescript-plugin',
+    location = vim.fs.joinpath(vim.fn.stdpath 'data', 'mason', 'packages', 'vue-language-server', 'node_modules', '@vue', 'language-server'),
+    languages = { 'vue' },
+    configNamespace = 'typescript',
+  }
+
   ---@type table<string, vim.lsp.Config>
   local servers = {
     -- clangd = {},
@@ -746,12 +760,18 @@ do
 
     stylua = {}, -- Used to format Lua code
     -- dev-box-setup languages >>>
-    ts_ls = {}, -- TypeScript, JavaScript, React (JSX/TSX)
+    vtsls = { -- TypeScript, JavaScript, React (JSX/TSX), and the TypeScript side of Vue
+      settings = { vtsls = { tsserver = { globalPlugins = { vue_plugin } } } },
+      filetypes = { 'typescript', 'javascript', 'javascriptreact', 'typescriptreact', 'vue' },
+    },
+    vue_ls = {}, -- Vue
     eslint = {}, -- ESLint for JS/TS/React
     pyright = {}, -- Python types
     ruff = {}, -- Python lint and format
     rust_analyzer = {}, -- Rust
     -- dev-box-setup languages <<<
+    terraformls = {}, -- Terraform
+    jdtls = {}, -- Java
 
     -- Special Lua Config, as recommended by neovim help docs
     lua_ls = {
@@ -918,7 +938,7 @@ do
       -- <c-k>: Toggle signature help
       --
       -- See `:help blink-cmp-config-keymap` for defining your own keymap
-      preset = 'default',
+      preset = 'enter',
 
       -- For more advanced Luasnip keymaps (e.g. selecting choice nodes, expansion) see:
       --    https://github.com/L3MON4D3/LuaSnip?tab=readme-ov-file#keymaps
@@ -1044,8 +1064,8 @@ do
 
   -- NOTE: You can add your own plugins, configuration, etc. in `lua/custom/plugins/*.lua`.
   --
-  -- For independent modules, uncomment the convenience loader:
-  -- require 'custom.plugins'
+  -- For independent modules, use the convenience loader:
+  require 'custom.plugins'
   --
   -- `custom.plugins` automatically loads files from that directory, but their
   -- order is unspecified. If plugins depend on each other, keep them in the same
