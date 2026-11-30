@@ -745,6 +745,13 @@ do
     -- rust_analyzer = {},
 
     stylua = {}, -- Used to format Lua code
+    -- dev-box-setup languages >>>
+    ts_ls = {}, -- TypeScript, JavaScript, React (JSX/TSX)
+    eslint = {}, -- ESLint for JS/TS/React
+    pyright = {}, -- Python types
+    ruff = {}, -- Python lint and format
+    rust_analyzer = {}, -- Rust
+    -- dev-box-setup languages <<<
 
     -- Special Lua Config, as recommended by neovim help docs
     lua_ls = {
@@ -804,6 +811,9 @@ do
   local ensure_installed = vim.tbl_keys(servers or {})
   vim.list_extend(ensure_installed, {
     -- You can add other tools here that you want Mason to install
+    -- dev-box-setup tools >>>
+    'prettier',
+    -- dev-box-setup tools <<<
   })
 
   require('mason-tool-installer').setup { ensure_installed = ensure_installed }
@@ -840,6 +850,18 @@ do
     },
     -- You can also specify external formatters in here.
     formatters_by_ft = {
+      -- dev-box-setup formatters >>>
+      javascript = { 'prettier' },
+      javascriptreact = { 'prettier' },
+      typescript = { 'prettier' },
+      typescriptreact = { 'prettier' },
+      json = { 'prettier' },
+      css = { 'prettier' },
+      html = { 'prettier' },
+      markdown = { 'prettier' },
+      python = { 'ruff_format' },
+      rust = { 'rustfmt' },
+      -- dev-box-setup formatters <<<
       -- rust = { 'rustfmt' },
       -- Conform can also run multiple formatters sequentially
       -- python = { "isort", "black" },
@@ -1018,7 +1040,7 @@ do
   -- require 'kickstart.plugins.indent_line'
   -- require 'kickstart.plugins.lint'
   -- require 'kickstart.plugins.autopairs'
-  -- require 'kickstart.plugins.neo-tree'
+  require 'kickstart.plugins.neo-tree'
 
   -- NOTE: You can add your own plugins, configuration, etc. in `lua/custom/plugins/*.lua`.
   --
