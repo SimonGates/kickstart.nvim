@@ -771,7 +771,6 @@ do
     rust_analyzer = {}, -- Rust
     -- dev-box-setup languages <<<
     terraformls = {}, -- Terraform
-    jdtls = {}, -- Java
 
     -- Special Lua Config, as recommended by neovim help docs
     lua_ls = {
